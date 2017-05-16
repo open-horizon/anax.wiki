@@ -6,7 +6,7 @@ Horizon enables a "Programmable Edge" for Analytics and Cognitive Applications. 
 
 Anax can run in 2 modes, or both at the same time, and there is an API for each:
 * [Edge Device API](https://github.com/open-horizon/anax/blob/master/doc/api.md)
-* [Agreement Bot API](https://github.com/open-horizon/anax/blob/master/doc/agreement_bot_api.md) (coming soon)
+* [Agreement Bot API](https://github.com/open-horizon/anax/blob/master/doc/agreement_bot_api.md)
 
 ## Agreements
 
