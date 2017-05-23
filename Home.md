@@ -31,7 +31,9 @@ The device id is the unique identifier of the edge device that is normally gener
 
 Ethereum is the default blockchain used by horizon to record agreements between producers (edge devices) and consumers (agreement bots/workload authors). By default a new set of ethereum credentials is automatically created for each edge device. But if currency will ultimately be exchanged for data produced (via horizon metering - see next section), it can be useful for a data producer to use the same ethereum credentials on all of the edge devices he/she owns. This can be accomplished by letting horizon create the ethereum credentials on your first edge device and then export/import them to all of your other edge devices:
 * [Export/Capture Ethereum Credentials](https://github.com/open-horizon/bluehorizon-snap/blob/master/distribution/scripts/anax/ethcap.sh) (coming soon)
+    * For now, you can look at this [fork of Export/Capture Ethereum Credentials](https://github.com/dabooz/bluehorizon-snap/blob/feature/issue46/distribution/scripts/anax/ethcap.sh)
 * [Import/Restore Ethereum Credentials](https://github.com/open-horizon/bluehorizon-snap/blob/master/distribution/scripts/anax/ethrestore.sh) (coming soon)
+    * For now, you can look at this [fork of Import/Restore Ethereum Credentials](https://github.com/dabooz/bluehorizon-snap/blob/feature/issue46/distribution/scripts/anax/ethrestore.sh)
 
 ## Metering Records for Agreements
 
