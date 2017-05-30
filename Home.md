@@ -34,8 +34,9 @@ Ethereum is the default blockchain used by horizon to record agreements between 
     - `COMMON=/var/snap/bluehorizon/common ./ethcap.sh`
 1. The command above produces a file called `ethcreds.tar.gz` that contains the credentials. Copy this file to your other edge devices.
 1. Import (restore) the ethereum credentials on your other devices by downloading and running [ethrestore.sh](https://github.com/open-horizon/bluehorizon-snap/blob/master/distribution/scripts/anax/ethrestore.sh) (coming soon, for now, you can get if from the [ethrestore.sh being tested](https://github.com/dabooz/bluehorizon-snap/blob/feature/issue46/distribution/scripts/anax/ethrestore.sh) ):
-    - COMMON=/var/snap/bluehorizon/common ./ethrestore.sh ethcreds.tar.gz
-1. You can verify that the ethereum credentials are now the same by running `curl -sS http://localhost/status | jq .geth` on all of your edge devices.
+    - `COMMON=/var/snap/bluehorizon/common ./ethrestore.sh ethcreds.tar.gz`
+1. You can verify that the ethereum credentials are now the same by running on all of your edge devices:
+    - `curl -sS http://localhost/status | jq .geth`
 
 ## Metering Records for Agreements
 
