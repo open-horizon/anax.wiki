@@ -30,10 +30,12 @@ The device id is the unique identifier of the edge device that is normally gener
 ## Importing/Exporting Ethereum Credentials
 
 Ethereum is the default blockchain used by horizon to record agreements between producers (edge devices) and consumers (agreement bots/workload authors). By default a new set of ethereum credentials is automatically created for each edge device. But if currency will ultimately be exchanged for data produced (via horizon metering - see next section), it can be useful for a data producer to use the same ethereum credentials on all of the edge devices he/she owns. This can be accomplished by letting horizon create the ethereum credentials on your first edge device and then export/import them to all of your other edge devices:
-* [Export/Capture Ethereum Credentials](https://github.com/open-horizon/bluehorizon-snap/blob/master/distribution/scripts/anax/ethcap.sh) (coming soon)
-    * For now, you can look at this [fork of Export/Capture Ethereum Credentials](https://github.com/dabooz/bluehorizon-snap/blob/feature/issue46/distribution/scripts/anax/ethcap.sh)
-* [Import/Restore Ethereum Credentials](https://github.com/open-horizon/bluehorizon-snap/blob/master/distribution/scripts/anax/ethrestore.sh) (coming soon)
-    * For now, you can look at this [fork of Import/Restore Ethereum Credentials](https://github.com/dabooz/bluehorizon-snap/blob/feature/issue46/distribution/scripts/anax/ethrestore.sh)
+1. Export (capture) the ethereum credentials from your first edge device by downloading and running [ethcap.sh](https://github.com/open-horizon/bluehorizon-snap/blob/master/distribution/scripts/anax/ethcap.sh) (coming soon, for now, you can get it from the [ethcap.sh being tested](https://github.com/dabooz/bluehorizon-snap/blob/feature/issue46/distribution/scripts/anax/ethcap.sh) ):
+    - `COMMON=/var/snap/bluehorizon/common ./ethcap.sh`
+1. The command above produces a file called `ethcreds.tar.gz` that contains the credentials. Copy this file to your other edge devices.
+1. Import (restore) the ethereum credentials on your other devices by downloading and running [ethrestore.sh](https://github.com/open-horizon/bluehorizon-snap/blob/master/distribution/scripts/anax/ethrestore.sh) (coming soon, for now, you can get if from the [ethrestore.sh being tested](https://github.com/dabooz/bluehorizon-snap/blob/feature/issue46/distribution/scripts/anax/ethrestore.sh) ):
+    - COMMON=/var/snap/bluehorizon/common ./ethrestore.sh ethcreds.tar.gz
+1. You can verify that the ethereum credentials are now the same by running `curl -sS http://localhost/status | jq .geth` on all of your edge devices.
 
 ## Metering Records for Agreements
 
