@@ -37,7 +37,8 @@ Ethereum is the default blockchain used by horizon to record agreements between 
     - `COMMON=/var/snap/bluehorizon/common ./ethrestore.sh ethcreds.tar.gz`
 1. You can verify that the ethereum credentials are now the same by running the [Horizon edge device API](https://github.com/open-horizon/anax/blob/master/doc/api.md#api-get--status) on all of your edge devices:
     - `curl -sS http://localhost/status | jq .geth`
-Note* the above command shows the "eth_balance" as an empty array before geth is up and running.
+
+Note* the above command shows the "eth_balance" as an empty array before geth is up and running. geth starts running after the device and service registration.
 
 ## Metering Records for Agreements
 
