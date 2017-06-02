@@ -33,10 +33,11 @@ Ethereum is the default blockchain used by horizon to record agreements between 
 1. Export (capture) the ethereum credentials from your first edge device by downloading and running [ethcap.sh](https://github.com/open-horizon/bluehorizon-snap/blob/master/distribution/scripts/anax/ethcap.sh):
     - `COMMON=/var/snap/bluehorizon/common ./ethcap.sh`
 1. The command above produces a file called `ethcreds.tar.gz` that contains the credentials. Copy this file to your other edge devices.
-1. Import (restore) the ethereum credentials on your other devices by downloading and running [ethrestore.sh](https://github.com/open-horizon/bluehorizon-snap/blob/master/distribution/scripts/anax/ethrestore.sh):
+1. Import (restore) the ethereum credentials on your other devices by downloading and running [ethrestore.sh](https://github.com/open-horizon/bluehorizon-snap/blob/master/distribution/scripts/anax/ethrestore.sh) before registering the device and services:
     - `COMMON=/var/snap/bluehorizon/common ./ethrestore.sh ethcreds.tar.gz`
 1. You can verify that the ethereum credentials are now the same by running the [Horizon edge device API](https://github.com/open-horizon/anax/blob/master/doc/api.md#api-get--status) on all of your edge devices:
     - `curl -sS http://localhost/status | jq .geth`
+Note* the above command shows the "eth_balance" as an empty array before geth is up and running.
 
 ## Metering Records for Agreements
 
