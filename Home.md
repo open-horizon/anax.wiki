@@ -33,7 +33,7 @@ Ethereum is the default blockchain used by horizon to record agreements between 
 1. Export (capture) the ethereum credentials from your first edge device by downloading and running [ethcap.sh](https://github.com/open-horizon/bluehorizon-snap/blob/master/distribution/scripts/anax/ethcap.sh):
     - `cd /tmp`
     -  `COMMON=/var/snap/bluehorizon/common /snap/bluehorizon/<revision>/scripts/anax/ethcap.sh`
-1. The command above produces a file called `ethcreds.tar.gz` that contains the credentials. Copy this file to your other edge devices.
+1. The command above produces a file called `ethcreds.tar.gz` that contains the credentials. Copy this file to the `/tmp` directory of your other edge devices.
 1. Import (restore) the ethereum credentials on your other devices by downloading and running [ethrestore.sh](https://github.com/open-horizon/bluehorizon-snap/blob/master/distribution/scripts/anax/ethrestore.sh) before registering the device and services:
     - `cd /tmp`
     - `COMMON=/var/snap/bluehorizon/common /snap/bluehorizon/<revision>/scripts/anax/ethrestore.sh ethcreds.tar.gz`
