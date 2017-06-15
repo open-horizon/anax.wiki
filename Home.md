@@ -57,12 +57,13 @@ An agreement protocol is used by Horizon to define the mechanics of how an agree
 
 In the policy file of an agreement bot, the agreement protocol choice is specified in the agreementProtocols section:
 
-`"agreementProtocols": [
-    {
-      "name": "Basic"
-    }
-  ]
-`
+```
+    "agreementProtocols": [
+        {
+          "name": "Basic"
+        }
+    ]
+```
 
 On a Device, each service can be registered with an agreement protocol by placing the chosen agreement protocol within the attributes list of the POST /service API:
 
