@@ -66,16 +66,18 @@ In the policy file of an agreement bot, the agreement protocol choice is specifi
 
 On a Device, each service can be registered with an agreement protocol by placing the chosen agreement protocol within the attributes list of the POST /service API:
 
-`"attributes": [
-...
-    {
-      "id": "agreementprotocol",
-      "short_type": "agreementprotocol",
-      "label": "Agreement Protocol",
-      "publishable": true,
-      "mappings": {
-        "protocols": ["Basic"]
-      }
-    },
-...
+`
+    "attributes": [
+    ...
+        {
+          "id": "agreementprotocol",
+          "short_type": "agreementprotocol",
+          "label": "Agreement Protocol",
+          "publishable": true,
+          "mappings": {
+            "protocols": ["Basic"]
+          }
+        },
+    ...
+    ]
 `
