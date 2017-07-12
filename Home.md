@@ -76,7 +76,9 @@ On a Device, each service can be registered with an agreement protocol by placin
           "label": "Agreement Protocol",
           "publishable": true,
           "mappings": {
-            "protocols": ["Basic"]
+            "protocols": [
+              {"Basic":[]}
+            ]
           }
         },
     ...
