@@ -83,4 +83,4 @@ On a Device, each service can be registered with an agreement protocol by placin
     ]
 ```
 ## Multiple Blockchains
-Anax supports the ability for a producer and a consumer to agree on the use of a specific blockchain as part of the agreement protocol. You can read about this feature .
+Anax supports the ability for a producer and a consumer to agree on the use of a specific blockchain as part of the agreement protocol. You can read about this feature [here](https://github.com/open-horizon/anax/wiki/Multiple-Blockchains).
