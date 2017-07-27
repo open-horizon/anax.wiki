@@ -84,3 +84,11 @@ On a Device, each service can be registered with an agreement protocol by placin
     ...
     ]
 ```
+## Multiple Blockchains
+Agreements between producers and consumers using the Citizen Scientist protocol include the blockchain type and name. Producers and consumers can specify which blockchains they want to use. Producers indicate their choice(s) by configuring it through the ANAX API on the agreementprotocol attribute (either a global attribute or an attribute specific to a service). Consumers indicate their choice(s) by specifying it in the agreementProtocols section of their policy file(s). Blockchain clients MUST be registered in the exchange by the same type and name referenced by the producer and consumer.
+
+The producer and consumer choices MUST have a non-empty intersection for an agreement to be made. Intersection is done on blockchain type and name. If one party doesnt specify either, then it is assumed that the party doesnt care. When specifying blockchain type and name, it is important to know that the only blockchain type supported is "ethereum", and it is also the default. The default blockchain name is "bluehorizon". If both parties specify neither type nor name, " bluehorizon" will be chosen.
+
+### Specifying a Producer Blockchain
+
+### Specifying a Consumer Blockchain
