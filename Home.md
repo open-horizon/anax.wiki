@@ -82,5 +82,42 @@ On a Device, each service can be registered with an agreement protocol by placin
     ...
     ]
 ```
+
+## Registering Blockchain Instances
+The Horizon Exchange has APIs that allow an authenticated user to register a blockchain client instance. The registered instance can be referred to by Edge Device and agreement bot policies that use the Citizen Scientist agreement protocol. See the next section for details on how a blockchain client container instance can be used by the agreement protocol.
+
+The Exchange API ( PUT /v1/bctypes/{bctype}/blockchains/{name} ) stores metadata about the blockchain client container in the details field. The details field is a stringified JSON document that describes 2 main piece of information; (a) container image, and (b) instance configuration.
+
+The container image metadata in the "deployment_description" field is similar to the container image metadata needed to run a workload container. It is used to download and verify the container image and the deployment pattern in which the container should run. The instance configuration in the "instance" field configures the blockchain client container by passing in the specified fields as environment variables to the container. The following is the schema of the body of the Exchange PUT API:
+```
+{
+  "chains": [
+    "arch": <hardware_architecture>,
+    "deployment_description": {
+      "deployment": <service deployment string>,
+      "deployment_signature": <signature of the service deployment string>,
+      "deployment_user_info": <extra deployment config string>,
+      "torrent": {<torrent metadata>}
+    },
+    "instance": {
+      "blocksURLs": <a list of white space seperated IP addresses where blockchain blocks can be found, no default>,
+      "chainDataDir": <path in the Ananx filesystem where the blocks will reside, no default>,
+      "discoveryURLs": <a list of white space seperated URLs where blockchain network information can be downloaded, no default>,
+      "port": <the port where ethereum listens for peers (not the rpc port), defaults to 33303>,
+      "hostname": <host name passed in when starting ethereum, defaults to first qualified of machine host name>,
+      "identity": <identity passed in to ethereum, defaults to machine architecture>,
+      "kdf": <ethereum KDF parameter value, defaults to --lightkdf>,
+      "pingHost": <the host to ping to determine if network connectivity exists, no default>,
+      "colonusDir": <the path in the Anax filesystem where blockchain identity is stored, defaults to /root/eth>,
+      "ethDir": <the path in the Anax filesystem where ethereum runtime state is stored, defaults to /root/.ethereum>,
+      "maxPeers": <passed to the maxPeers parameter when starting ethereum, defaults to 12>,
+      "gethLog": <not used anymore, defaults to /tmp/geth.log>,
+    }
+  ]
+}
+```
+
+If a blockchain client container is expected to run with other blockchain container instances on the same machine, then it is important that the "chainDataDir", "port", "identity", "colonusDir", "ethDir" fields are unique across all blockchains of the same type.
+
 ## Multiple Blockchains
 Anax supports the ability for a producer and a consumer to agree on the use of a specific blockchain as part of the agreement protocol. You can read about this feature [here](https://github.com/open-horizon/anax/wiki/Multiple-Blockchains).
