@@ -11,9 +11,7 @@ Anax can run in 2 modes, or both at the same time, and there is an API for each:
 ## Agreements
 
 Analytic/cognitive applications are sent to edge devices as a result of an agreement made between a data producer (normally an edge device) and a data consumer (normally an author of an analytic/cognitive application that is "served" by an agbot). Here is some information about the agreement process:
-* [Horizon Activity Diagram](https://github.com/open-horizon/anax/blob/master/citizenscientist/diagrams/horizonActivityDiagram.png)
 * [Horizon Sequence Diagram](https://github.com/open-horizon/anax/blob/master/citizenscientist/diagrams/horizonSequenceDiagram.png)
-* [Protocol Activity Diagram](https://github.com/open-horizon/anax/blob/master/citizenscientist/diagrams/protocolActivityDiagram.png)
 * [Protocol Sequence Diagram](https://github.com/open-horizon/anax/blob/master/citizenscientist/diagrams/protocolSequenceDiagram.png)
 
 ## Managed Workloads
