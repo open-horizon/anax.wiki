@@ -14,6 +14,12 @@ Analytic/cognitive applications are sent to edge devices as a result of an agree
 * [Horizon Sequence Diagram](https://github.com/open-horizon/anax/blob/master/citizenscientist/diagrams/horizonSequenceDiagram.png)
 * [Protocol Sequence Diagram](https://github.com/open-horizon/anax/blob/master/citizenscientist/diagrams/protocolSequenceDiagram.png)
 
+## Microservices
+
+Horizon deploys and manages microservices on edge nodes. Microservices are docker containers the provide data and other services to workloads.
+
+* [Deployment string Details](../../blob/master/doc/deployment_string.md)
+
 ## Managed Workloads
 
 Horizon manages the lifecycle, connectivity, and resource caps of analytic/cognitive applications (workloads) it launches on edge devices. Some details:
