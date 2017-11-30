@@ -5,12 +5,12 @@ Horizon enables a "Programmable Edge" for Analytics and Cognitive Applications. 
 ## APIs
 
 Anax can run in 2 modes, or both at the same time, and there is an API for each:
-* [Edge Device API](https://github.com/open-horizon/anax/blob/master/doc/api.md)
+* [Edge Node API](https://github.com/open-horizon/anax/blob/master/doc/api.md)
 * [Agreement Bot API](https://github.com/open-horizon/anax/blob/master/doc/agreement_bot_api.md)
 
 ## Agreements
 
-Analytic/cognitive applications are sent to edge devices as a result of an agreement made between a data producer (normally an edge device) and a data consumer (normally an author of an analytic/cognitive application that is "served" by an agbot). Here is some information about the agreement process:
+Analytic/cognitive applications are sent to edge nodes as a result of an agreement made between a data producer (normally an edge nodes) and a data consumer (normally an author of an analytic/cognitive application that is "served" by an agbot). Here is some information about the agreement process:
 * [Horizon Sequence Diagram](https://github.com/open-horizon/anax/blob/master/citizenscientist/diagrams/horizonSequenceDiagram.png)
 * [Protocol Sequence Diagram](https://github.com/open-horizon/anax/blob/master/citizenscientist/diagrams/protocolSequenceDiagram.png)
 
@@ -22,42 +22,44 @@ Horizon deploys and manages microservices on edge nodes. Microservices are docke
 
 ## Managed Workloads
 
-Horizon manages the lifecycle, connectivity, and resource caps of analytic/cognitive applications (workloads) it launches on edge devices. Some details:
+Horizon manages the lifecycle, connectivity, and resource caps of analytic/cognitive applications (workloads) it launches on edge nodes. Some details:
 * [Horizon Managed Workload Detail](https://github.com/open-horizon/anax/blob/master/doc/managed_workloads.md)
 * Workload version rollback (documentation to be added)
 
-## Overriding the Edge Device ID
+## Overriding the Edge Node ID
 
-The device id is the unique identifier of the edge device that is normally generated automatically by horizon (from, for example, the machine serial number). There are a few specific circumstances in which is it useful for the edge device owner to be able to override the generation of the device id:
-* See [How to Manually Change the Device ID](https://github.com/open-horizon/bluehorizon-snap/issues/48) (this information will move)
+The node id is the unique identifier of the edge node that is normally generated automatically by horizon (from, for example, the machine serial number). There are a few specific circumstances in which is it useful for the edge node owner to be able to override the generation of the node id. This can be accomplished in 3 different ways:
+* Set `CMTN_DEVICE_ID` in `/etc/default/horizon` before starting the horizon service
+* Specify the node id to the `hzn register` command via the `-n` flag.
+* If registering the node via the API, specify the node id in the [POST /node](https://github.com/open-horizon/anax/blob/master/doc/api.md#api-post--node) method.
 
 ## Importing/Exporting Ethereum Credentials
 
-Ethereum is the default blockchain used by horizon to record agreements between producers (edge devices) and consumers (agreement bots/workload authors). By default a new set of ethereum credentials is automatically created for each edge device. But if currency will ultimately be exchanged for data produced (via horizon metering - see next section), it can be useful for a data producer to use the same ethereum credentials on all of the edge devices he/she owns. This can be accomplished by letting horizon create the ethereum credentials on your first edge device and then export/import them to all of your other edge devices:
-1. Export (capture) the ethereum credentials from your first edge device by downloading and running [ethcap.sh](https://github.com/open-horizon/bluehorizon-snap/blob/master/distribution/scripts/anax/ethcap.sh):
+Ethereum is the default blockchain used by horizon to record agreements between producers (edge nodes) and consumers (agreement bots/workload authors). By default a new set of ethereum credentials is automatically created for each edge node. But if currency will ultimately be exchanged for data produced (via horizon metering - see next section), it can be useful for a data producer to use the same ethereum credentials on all of the edge nodes he/she owns. This can be accomplished by letting horizon create the ethereum credentials on your first edge node and then export/import them to all of your other edge nodes:
+1. Export (capture) the ethereum credentials from your first edge node by downloading and running [ethcap.sh](https://github.com/open-horizon/bluehorizon-snap/blob/master/distribution/scripts/anax/ethcap.sh):
     - `cd /tmp`
     -  `COMMON=/var/snap/bluehorizon/common /snap/bluehorizon/<revision>/scripts/anax/ethcap.sh`
-1. The command above produces a file called `ethcreds.tar.gz` that contains the credentials. Copy this file to the `/tmp` directory of your other edge devices.
-1. Import (restore) the ethereum credentials on your other devices by downloading and running [ethrestore.sh](https://github.com/open-horizon/bluehorizon-snap/blob/master/distribution/scripts/anax/ethrestore.sh) before registering the device and services:
+1. The command above produces a file called `ethcreds.tar.gz` that contains the credentials. Copy this file to the `/tmp` directory of your other edge nodes.
+1. Import (restore) the ethereum credentials on your other nodes by downloading and running [ethrestore.sh](https://github.com/open-horizon/bluehorizon-snap/blob/master/distribution/scripts/anax/ethrestore.sh) before registering the node and services:
     - `cd /tmp`
     - `COMMON=/var/snap/bluehorizon/common /snap/bluehorizon/<revision>/scripts/anax/ethrestore.sh ethcreds.tar.gz`
-1. You can verify that the ethereum credentials are now the same by running the [Horizon edge device API](https://github.com/open-horizon/anax/blob/master/doc/api.md#api-get--status) on all of your edge devices:
+1. You can verify that the ethereum credentials are now the same by running the [Horizon edge node API](https://github.com/open-horizon/anax/blob/master/doc/api.md#api-get--status) on all of your edge nodes:
     - `curl -sS http://localhost/status | jq .geth`
 
-Note* the above command shows the "eth_balance" as an empty array before the ethereum container (geth) is up and running (geth starts running after the device and service registration).
+Note* the above command shows the "eth_balance" as an empty array before the ethereum container (geth) is up and running (geth starts running after the node and service registration).
 
 ## Metering Records for Agreements
 
 Metering records for agreements can be generated by horizon to record (ultimately on the blockchain) the amount/value of data a producer has given to a consumer. This can be used as the basis for value or currency exchange between the consumer and producer. The consumer should use the metering records in the blockchain and in its agbot to convert metering tokens into some value or currency that is transferred to the producer outside the Horizon platform. The steps required to read metering records from the blockchain and agbot APIs are documented in [Reading Metering Records from the Blockchain](https://docs.google.com/document/d/1Z6AzXDLIFmwL-IP-EJTymiLGaKqLHItBGAJJSXslpeU). An overview of the steps to use metering records follows:
-1. Specify that metering records should be generated as part of an agreement, either in the edge device, the agbot policy file, or both. See [Enabling Metering](https://docs.google.com/document/d/1g13_y-pqyyKCkjB8Pjv1ko95sZ2iRp5nhw2UpSXLFkI)
+1. Specify that metering records should be generated as part of an agreement, either in the edge node, the agbot policy file, or both. See [Enabling Metering](https://docs.google.com/document/d/1g13_y-pqyyKCkjB8Pjv1ko95sZ2iRp5nhw2UpSXLFkI)
 1. Ssh to your agbot and use the [Agreement Bot API](https://github.com/open-horizon/anax/blob/master/doc/agreement_bot_api.md) to find archived agreements that you want the metering records for.
-    - For example, to find the archived agreements for a particular device: `curl -sS http://localhost:8046/agreement | jq '.agreements.archived[] | select(.device_id =="<device-id>") | {device_id,policy_name,current_agreement_id,agreement_creation_time,terminated_description,metering_tokens} '`
+    - For example, to find the archived agreements for a particular node: `curl -sS http://localhost:8046/agreement | jq '.agreements.archived[] | select(.device_id =="<device-id>") | {device_id,policy_name,current_agreement_id,agreement_creation_time,terminated_description,metering_tokens} '`
 1. Follow the steps in [Reading Metering Records](https://docs.google.com/document/d/1Z6AzXDLIFmwL-IP-EJTymiLGaKqLHItBGAJJSXslpeU/edit#heading=h.8pb1vsgsn0gn) to read the metering records from the blockchain, and convert those metering records to a specific value that can be transferred to the producer.
 1. Optionally delete agreements from the agbot that have been processed.
 
 ## Agreement Protocols
 
-An agreement protocol is used by Horizon to define the mechanics of how an agreement is made and maintained within the Horizon platform. Horizon supports a choice of agreement protocols. The "Citizen Scientist" protocol is the default and it uses an ethereum blockchain to record agreements and metering. The "Basic" protocol is a simpler protocol that does not depend on a blockchain, but it shouldn't be used in an unknown/untrusted context. Both Devices and Agreement Bots can specify the use of a given agreement protocol.
+An agreement protocol is used by Horizon to define the mechanics of how an agreement is made and maintained within the Horizon platform. Horizon supports a choice of agreement protocols. The "Citizen Scientist" protocol is the default and it uses an ethereum blockchain to record agreements and metering. The "Basic" protocol is a simpler protocol that does not depend on a blockchain, but it shouldn't be used in an unknown/untrusted context. Both Nodes and Agreement Bots can specify the use of a given agreement protocol.
 
 In the policy file of an agreement bot, the agreement protocol choice is specified in the agreementProtocols section:
 
@@ -69,7 +71,7 @@ In the policy file of an agreement bot, the agreement protocol choice is specifi
     ]
 ```
 
-On a Device, each service can be registered with an agreement protocol by placing the chosen agreement protocol within the attributes list of the POST /service API:
+On a node, each service can be registered with an agreement protocol by placing the chosen agreement protocol within the attributes list of the POST /service API:
 
 ```
     "attributes": [
@@ -90,7 +92,7 @@ On a Device, each service can be registered with an agreement protocol by placin
 ```
 
 ## Registering Blockchain Instances
-The Horizon Exchange has APIs that allow an authenticated user to register a blockchain client instance. The registered instance can be referred to by Edge Device and agreement bot policies that use the Citizen Scientist agreement protocol. See the next section for details on how a blockchain client container instance can be used by the agreement protocol.
+The Horizon Exchange has APIs that allow an authenticated user to register a blockchain client instance. The registered instance can be referred to by edge node and agreement bot policies that use the Citizen Scientist agreement protocol. See the next section for details on how a blockchain client container instance can be used by the agreement protocol.
 
 The Exchange API ( PUT /v1/bctypes/{bctype}/blockchains/{name} ) stores metadata about the blockchain client container in the details field. The details field is a stringified JSON document that describes 2 main piece of information; (a) container image, and (b) instance configuration.
 
