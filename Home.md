@@ -14,6 +14,10 @@ Analytic/cognitive applications are sent to edge nodes as a result of an agreeme
 * [Horizon Sequence Diagram](https://github.com/open-horizon/anax/blob/master/citizenscientist/diagrams/horizonSequenceDiagram.png)
 * [Protocol Sequence Diagram](https://github.com/open-horizon/anax/blob/master/citizenscientist/diagrams/protocolSequenceDiagram.png)
 
+## Horizon Agent Attributes
+
+[Attributes](https://github.com/open-horizon/anax/blob/master/doc/attributes.md) can be set for the edge node as a whole, or for specific microservices using the [POST /attribute edge API](https://github.com/open-horizon/anax/blob/master/doc/api.md#api-post--attribute).
+
 ## Microservices
 
 Horizon deploys and manages microservices on edge nodes. Microservices are docker containers the provide data and other services to workloads.
